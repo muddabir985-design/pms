@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMHS Gundidervesh - School Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#003366;
+    --secondary:#66c7ff;
+    --background-light:#f0f6ff;
+    --background-dark:#121212;
+    --text-light:#003366;
+    --text-dark:#ffffff;
+}
+body,html{
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+    background:var(--background-light);
+    color:var(--text-light);
+    overflow-x:hidden;
+    transition:all 0.3s ease;
+}
+
+/* ---------------- NAVBAR ---------------- */
+nav{
+    width:100%;
+    background:var(--primary);
+    padding:15px 0;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+nav ul{
+    text-align:center;
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+nav ul li{
+    display:inline-block;
+    margin:0 20px;
+}
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+}
+nav ul li a:hover{
+    color:var(--secondary);
+}
+
+/* ---------------- FLOATING SHAPES ---------------- */
+.floating-shape{
+    position:absolute;
+    opacity:0.6;
+    border-radius:50%;
+    animation:float linear infinite;
+    z-index:0;
+}
+@keyframes float{
+    0%{ transform:translateY(0) rotate(0deg);}
+    50%{ transform:translateY(-50px) rotate(180deg);}
+    100%{ transform:translateY(0) rotate(360deg);}
+}
+
+/* ---------------- SECTIONS ---------------- */
+section{
+    padding:60px 50px;
+    min-height:70vh;
+    border:3px solid var(--primary);
+    margin-bottom:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    opacity:0;
+    transform:translateY(20px);
+    position:relative;
+    z-index:1;
+}
+
+/* ---------------- HOME ---------------- */
+#home{
+    text-align:center;
+}
+#home h1{
+    font-size:40px;
+    margin-top:80px;
+}
+.typing{
+    font-size:24px;
+    margin-top:20px;
+    height:40px;
+}
+
+/* ---------------- ABOUT ---------------- */
+#about p{
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+    text-align:center;
+}
+
+/* ---------------- ADMISSION ---------------- */
+#admission .box{
+    width:80%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+/* ---------------- GALLERY ---------------- */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+.gallery img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    cursor:pointer;
+    transition:0.3s;
+}
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* ---------------- CONTACT ---------------- */
+
+.contact-box{
+    width:80%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #bbb;
+    border-radius:6px;
+}
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    background:var(--primary);
+    color:white;
+    font-size:16px;
+}
+button:hover{
+    background:#0055aa;
+}
+
+/* ---------------- FOOTER ---------------- */
+.footer{
+    text-align:center;
+    padding:15px;
+    color:var(--primary);
+    font-size:16px;
+    position:relative;
+    z-index:1;
+}
+
+/* ---------------- WHATSAPP ---------------- */
+#whatsapp{
+    width:60px;
+    height:60px;
+    background:white;
+    border:3px solid #4cc54c;
+    color:#4cc54c;
+    border-radius:50%;
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    z-index:9999;
+    transition:0.25s;
+    cursor:pointer;
+}
+#whatsapp:hover{transform:scale(1.15); box-shadow:0 0 20px rgba(76,197,76,0.5);}
+#whatsapp:active{transform:scale(0.9);}
+
+/* ---------------- BACK TO TOP ---------------- */
+#backToTop{
+    position:fixed;
+    bottom:90px;
+    right:20px;
+    width:50px;
+    height:50px;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:50%;
+    font-size:25px;
+    cursor:pointer;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    transition:0.3s;
+}
+#backToTop:hover{transform:scale(1.1);}
+
+/* ---------------- DARK/LIGHT TOGGLE ---------------- */
+#themeToggle{
+    position:fixed;
+    top:80px;
+    right:20px;
+    width:50px;
+    height:50px;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:50%;
+    font-size:22px;
+    cursor:pointer;
+    z-index:999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.3s;
+}
+#themeToggle:hover{transform:scale(1.1);}
+
+/* ---------------- GALLERY POPUP ---------------- */
+#popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+}
+#popup img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:12px;
+}
+#popup:active{transform:scale(0.98);}
+
+/* ---------------- MEDIA ---------------- */
+@media(max-width:768px){
+    section{padding:50px 20px;}
+    #home h1{font-size:32px;}
+    .typing{font-size:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING SHAPES CONTAINER -->
+<div id="shapes-container"></div>
+
+<!-- NAVBAR -->
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#admission">Admission 2026</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+    <h1>PMHS Gundidervesh</h1>
+    <div class="typing" id="typing"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>PMHS Gundidervesh is a wonderful place for learning and growth. It provides education from Nursery to 10th grade, ensuring that students receive a strong foundation from their early years up to secondary education. One of the best features of the school is its team of experienced and dedicated teachers who guide students with patience and care. They not only teach lessons but also help students develop important life skills.
+
+. Transport facilities are also available, making it convenient for students from nearby areas to attend classes safely and on time.
+
+Education at PMHS Gundidervesh goes beyond textbooks. The school emphasizes overall development, encouraging students to participate in sports, arts, and cultural activities. A friendly and supportive environment ensures that every student is respected and motivated to do their best. Various events and competitions are organized to help students explore their talents and build confidence.
+
+Discipline, hard work, and teamwork are taught alongside academics, preparing students for future challenges. The school believes in creating a balance between education and personal growth. PMHS Gundidervesh provides students with the knowledge, skills, and values needed to succeed in life.
+
+</p>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission">
+    <h2>Admission Open 2026</h2>
+    <div class="box">
+        <p><b>Registrations are now open for 2026 session.</b></p>
+        <ul>
+            <li>Nursery to 10th</li>
+            <li>Experienced teachers</li>
+            <li>Smart classrooms</li>
+            <li>Transport available</li>
+        </ul>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <img src="IMG_3564.JPG">
+        <img src="IMG_3799_resized.JPG">
+        <img src="IMG_3799.JPG">
+        <img src="IMG_4219.JPG">
+        <img src="IMG-20241119-WA0101.jpg">
+        <img src="IMG-20241119-WA0055.jpg">
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+        <p><b>Address:</b> PMHS Gundidervesh, Shopian Kashmir</p>
+        <p><b>Phone:</b> +91-6005235141</p>
+        <p><b>Email:</b> pmhsgundidervesh@gmail.com</p>
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm" action="https://formsubmit.co/Pmsgundidervesh@gmail.com" method="POST">
+        
+        <!-- Disable captcha -->
+        <input type="hidden" name="_captcha" value="false">
+
+        <!-- After email is sent, DO NOT redirect -->
+        <input type="hidden" name="_next" value="">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+
+    <!-- Thank You Message -->
+    <div id="thankYouMessage" style="display:none; margin-top:20px; font-size:18px; color:#007bff; font-weight:600;">
+        ✅ Thanks for your response! We will contact you soon.
+    </div>
+</section>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();  // Stop page refresh
+
+    // Send form data to your email (FormSubmit handles this)
+    fetch(this.action, {
+        method: "POST",
+        body: new FormData(this)
+    }).then(() => {
+        // Hide form
+        document.getElementById("contactForm").style.display = "none";
+
+        // Show thank you message
+        document.getElementById("thankYouMessage").style.display = "block";
+    });
+});
+</script>
+
+
+
+<div class="footer">
+    Developed by: <b>Muddabir ibni Hamid</b>
+</div>
+
+<a id="whatsapp" href="https://wa.me/916005235141" target="_blank">💬</a>
+<button id="backToTop">↑</button>
+<button id="themeToggle">🌓</button>
+<div id="popup"><img src="" alt="Popup"></div>
+
+<script>
+// Typing
+const text="Welcome to PMHS Gundidervesh"; let index=0;
+function typeEffect(){document.getElementById("typing").innerHTML=text.slice(0,index);index++;if(index<=text.length){setTimeout(typeEffect,120);}}
+typeEffect();
+
+// Scroll Reveal
+const sections=document.querySelectorAll("section");
+const reveal=()=>{const triggerBottom=window.innerHeight*0.85;sections.forEach(section=>{const sectionTop=section.getBoundingClientRect().top;if(sectionTop<triggerBottom){section.style.opacity=1;section.style.transform="translateY(0)";section.style.transition="all 1s ease";}})};
+window.addEventListener("scroll",reveal);reveal();
+
+// WhatsApp
+const whatsapp=document.getElementById("whatsapp");
+window.addEventListener("scroll",()=>{let home=document.getElementById("home");whatsapp.style.display=(window.scrollY<home.offsetHeight-200)?"none":"flex";});
+
+// Back to Top
+const backBtn=document.getElementById("backToTop");
+window.addEventListener("scroll",()=>{backBtn.style.display=(window.scrollY>400)?"flex":"none";});
+backBtn.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"});});
+
+// Theme Toggle + Shape Colors
+const toggle=document.getElementById("themeToggle");
+toggle.addEventListener("click",()=>{
+    if(document.body.style.background==="rgb(18, 18, 18)"){
+        document.body.style.background="var(--background-light)";
+        document.body.style.color="var(--text-light)";
+        document.querySelectorAll(".floating-shape").forEach(s=>s.style.background="var(--secondary)");
+    }else{
+        document.body.style.background="var(--background-dark)";
+        document.body.style.color="var(--text-dark)";
+        document.querySelectorAll(".floating-shape").forEach(s=>s.style.background="#4cc54c");
+    }
+});
+
+// Gallery Popup
+const galleryImages=document.querySelectorAll(".gallery img");
+const popup=document.getElementById("popup");
+const popupImg=popup.querySelector("img");
+galleryImages.forEach(img=>{img.addEventListener("click",()=>{popup.style.display="flex";popupImg.src=img.src;});});
+popup.addEventListener("click",()=>{popup.style.display="none";});
+
+// Floating Shapes Creation
+const shapesContainer=document.getElementById("shapes-container");
+for(let i=0;i<10;i++){
+    const shape=document.createElement("div");
+    shape.classList.add("floating-shape");
+    shape.style.width=Math.random()*50+20+"px";
+    shape.style.height=shape.style.width;
+    shape.style.background="var(--secondary)";
+    shape.style.top=Math.random()*90+"%";
+    shape.style.left=Math.random()*90+"%";
+    shape.style.animationDuration=(Math.random()*10+5)+"s";
+    shapesContainer.appendChild(shape);
+}
+
+</script>
+</body>
+</html>
